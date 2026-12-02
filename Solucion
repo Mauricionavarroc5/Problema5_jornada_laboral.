@@ -1,0 +1,57 @@
+"""
+Universidad Nacional Abierta y a Distancia - UNAD
+Curso: Fundamentos de Programación (213022)
+Fase 5 - Evaluación Final POA
+Problema 5: Horas trabajadas por semana y clasificación de la jornada laboral
+"""
+
+# Umbral de horas semanales a partir del cual se considera sobretiempo
+UMBRAL_HORAS = 40
+
+
+def calcular_jornada(recurso):
+    """
+    Recibe una fila de la matriz con el formato:
+    [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+    Calcula el total de horas semanales y clasifica la jornada.
+    Retorna: (total_horas, clasificacion)
+    """
+    total_horas = 0
+    # Se empieza en 1 para omitir el nombre (posición 0)
+    for i in range(1, len(recurso)):
+        total_horas += recurso[i]
+
+    if total_horas > UMBRAL_HORAS:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return total_horas, clasificacion
+
+
+def mostrar_informe(matriz):
+    """Recorre la matriz y muestra el informe de cada recurso."""
+    print("=" * 62)
+    print("        INFORME DE HORAS TRABAJADAS - SEMANA LABORAL")
+    print("=" * 62)
+    print(f"{'Recurso':<15}{'Total horas':<15}{'Clasificación'}")
+    print("-" * 62)
+
+    for recurso in matriz:
+        total, clasificacion = calcular_jornada(recurso)
+        print(f"{recurso[0]:<15}{total:<15}{clasificacion}")
+
+    print("=" * 62)
+
+
+# ----------------------- PROGRAMA PRINCIPAL -----------------------
+
+# Matriz: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+horas_equipo = [
+    ["Carlos",  8, 9, 8, 10, 9],     # 44 horas -> Sobretiempo
+    ["Laura",   8, 8, 8, 8, 8],      # 40 horas -> Horario estándar (no excede)
+    ["Andrés",  7, 8, 6, 8, 7],      # 36 horas -> Horario estándar
+    ["Marcela", 10, 10, 9, 9, 10],   # 48 horas -> Sobretiempo
+]
+
+mostrar_informe(horas_equipo)
